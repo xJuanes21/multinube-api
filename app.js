@@ -101,7 +101,10 @@ app.delete('/api/users/:id', (req, res) => {
 
     if (users.length < initialLength) {
         console.log(`Usuario con ID ${id} eliminado`);
-        res.status(204).send();
+        res.status(200).json({ 
+            message: "Usuario eliminado correctamente", 
+            id_eliminado: id 
+        });
     } else {
         res.status(404).json({ error: "Usuario no encontrado" });
     }
@@ -122,6 +125,10 @@ app.use((err, req, res, next) => {
 
 // Iniciar servidor
 app.listen(PORT, HOST, () => {
-    console.log(`Servidor API Mock corriendo en http://${HOST}:${PORT}`);
-    console.log('Presiona Ctrl+C para detener');
+    console.log(`\n🚀 Servidor API Mock Multinube iniciado con éxito`);
+    console.log(`--------------------------------------------------`);
+    console.log(`🏠 Acceso Local:   http://localhost:${PORT}`);
+    console.log(`🌐 Acceso Externo: http://<IP_PUBLICA_AZURE>:${PORT}`);
+    console.log(`--------------------------------------------------`);
+    console.log(`Presiona Ctrl+C para detener el servidor\n`);
 });
