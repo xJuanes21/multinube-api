@@ -1,0 +1,12 @@
+{
+  "name": "multinube-api-practica",
+  "version": "1.0.0",
+  "description": "API REST Mock para práctica de computación multinube",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
